@@ -9,7 +9,7 @@
       "purpose": "maskable"
     },
     {
-      "src": "/favlogo/web-app-manifest-512x512.png?v=20261206",
+      "src": "/favlogo/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
