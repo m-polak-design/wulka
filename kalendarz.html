@@ -6,280 +6,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0b">
 <title>Rezerwacja online | Wulkanizacja M.Polak</title>
-
 <style>
-:root {
-  --bg:#090b09;
-  --panel:#151a15;
-  --line:#303a30;
-  --green:#39f000;
-  --white:#f4f7f2;
-  --muted:#a0aa9d;
-  --red:#ff6969;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:radial-gradient(ellipse at 50% -20%,#1b2b17 0,transparent 48%),var(--bg);
-  color:var(--white);
-  font:15px/1.5 Arial,sans-serif;
-}
-.wrap {
-  width:min(1080px,calc(100% - 28px));
-  margin:auto;
-  padding:35px 0 55px;
-}
-header {text-align:center;margin-bottom:26px}
-.eyebrow {
-  color:var(--green);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:3px;
-  text-transform:uppercase;
-}
-h1 {font-size:clamp(28px,5vw,42px);margin:9px 0}
-header p {color:var(--muted)}
-.layout {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  align-items:start;
-}
-.panel {
-  background:linear-gradient(145deg,#171c17,#101410);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:21px;
-}
-h2 {
-  font-size:17px;
-  margin:0 0 17px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.num {
-  display:inline-grid;
-  place-items:center;
-  width:27px;
-  height:27px;
-  border-radius:8px;
-  background:#20331b;
-  color:var(--green);
-  font-size:13px;
-}
-.service-list {display:grid;gap:8px}
-.service {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  background:#0e120e;
-  border:1px solid #293229;
-  border-radius:10px;
-  padding:11px;
-  cursor:pointer;
-}
-.service:has(input:checked) {
-  border-color:var(--green);
-  background:#142010;
-}
-.service span {flex:1}
-.service small {color:var(--muted);font-size:12px}
-input[type=checkbox],
-input[type=radio] {
-  accent-color:var(--green);
-  width:17px;
-  height:17px;
-}
-.field {
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin:14px 0 6px;
-}
-input:not([type=checkbox]):not([type=radio]),select {
-  width:100%;
-  background:#0b0e0b;
-  color:white;
-  border:1px solid #303830;
-  border-radius:9px;
-  padding:12px;
-  font:inherit;
-  outline:none;
-}
-input:focus,select:focus {border-color:var(--green)}
-input::placeholder {color:#707970}
-.two {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.calendar-head {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:13px;
-}
-.month {font-weight:800;text-transform:capitalize}
-.nav {display:flex;gap:7px}
-.nav button {
-  width:35px;
-  height:35px;
-  border:1px solid var(--line);
-  background:#101410;
-  color:white;
-  border-radius:8px;
-  cursor:pointer;
-  font-size:19px;
-}
-.nav button:disabled {opacity:.3;cursor:not-allowed}
-.days {
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:6px;
-}
-.weekday {
-  text-align:center;
-  color:#8f9a8d;
-  font-size:11px;
-  font-weight:700;
-  padding:5px 0;
-}
-.day {
-  min-height:42px;
-  border:1px solid transparent;
-  border-radius:9px;
-  background:#101410;
-  color:white;
-  cursor:pointer;
-  font:inherit;
-}
-.day:hover:not(:disabled) {border-color:var(--green)}
-.day:disabled {opacity:.22;cursor:not-allowed}
-.day.out {opacity:0;pointer-events:none}
-.day.selected {
-  background:var(--green);
-  color:#071006;
-  font-weight:900;
-}
-.day.today:not(.selected) {border-color:#6d8d62}
-.note {font-size:12px;color:var(--muted);margin:11px 0}
-.slots-title {font-size:13px;font-weight:800;margin:20px 0 9px}
-.slots {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-}
-.slot {
-  border:1px solid #344034;
-  background:#101410;
-  color:white;
-  padding:10px 5px;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:700;
-}
-.slot.selected {
-  background:var(--green);
-  border-color:var(--green);
-  color:#071006;
-}
-.empty {
-  color:var(--muted);
-  font-size:13px;
-  background:#101410;
-  border:1px dashed #354035;
-  padding:14px;
-  border-radius:9px;
-  grid-column:1/-1;
-}
-.status {font-size:13px;margin-top:11px;min-height:19px;color:var(--muted)}
-.status.error {color:var(--red)}
-.status.ok {color:var(--green)}
-.summary {
-  margin-top:22px;
-  padding:14px;
-  border:1px solid #2c3829;
-  border-radius:10px;
-  background:#101610;
-}
-.summary-label {
-  color:var(--muted);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  font-weight:800;
-}
-#summaryService {margin-top:7px;font-weight:700}
-#summaryDate {color:var(--muted);font-size:13px;margin-top:4px}
-.submit {
-  width:100%;
-  border:0;
-  border-radius:10px;
-  background:var(--green);
-  color:#071006;
-  font-size:15px;
-  font-weight:900;
-  padding:15px;
-  margin-top:17px;
-  cursor:pointer;
-}
-.submit:disabled {opacity:.5;cursor:wait}
-.fine {font-size:11px;color:#859083;margin-top:11px}
-footer {text-align:center;color:#778174;font-size:12px;margin-top:24px}
-
-@media(max-width:760px) {
-  .layout {grid-template-columns:1fr}
-  .panel {padding:17px}
-  .slots {grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:390px) {
-  .two {grid-template-columns:1fr;gap:0}
-}
+:root{--bg:#090b09;--panel:#151a15;--line:#303a30;--green:#39f000;--white:#f4f7f2;--muted:#a0aa9d;--red:#ff6969}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2b17 0,transparent 48%),var(--bg);color:var(--white);font:15px/1.5 Arial,sans-serif}
+.wrap{width:min(1080px,calc(100% - 28px));margin:auto;padding:35px 0 55px}
+header{text-align:center;margin-bottom:26px}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,42px);margin:9px 0}
+header p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{background:linear-gradient(145deg,#171c17,#101410);border:1px solid var(--line);border-radius:17px;padding:21px}
+h2{font-size:17px;margin:0 0 17px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#20331b;color:var(--green);font-size:13px}
+.service-list{display:grid;gap:8px}
+.service{display:flex;align-items:center;gap:11px;background:#0e120e;border:1px solid #293229;border-radius:10px;padding:11px;cursor:pointer}
+.service:has(input:checked){border-color:var(--green);background:#142010}
+.service span{flex:1}
+.service small{color:var(--muted);font-size:12px}
+input[type=radio]{accent-color:var(--green);width:17px;height:17px}
+.field{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input:not([type=radio]),select{width:100%;background:#0b0e0b;color:white;border:1px solid #303830;border-radius:9px;padding:12px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--green)}
+input::placeholder{color:#707970}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.month{font-weight:800;text-transform:capitalize}
+.nav{display:flex;gap:7px}
+.nav button{width:35px;height:35px;border:1px solid var(--line);background:#101410;color:white;border-radius:8px;cursor:pointer;font-size:19px}
+.nav button:disabled{opacity:.3;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.weekday{text-align:center;color:#8f9a8d;font-size:11px;font-weight:700;padding:5px 0}
+.day{min-height:42px;border:1px solid transparent;border-radius:9px;background:#101410;color:white;cursor:pointer;font:inherit}
+.day:hover:not(:disabled){border-color:var(--green)}
+.day:disabled{opacity:.22;cursor:not-allowed}
+.day.out{opacity:0;pointer-events:none}
+.day.selected{background:var(--green);color:#071006;font-weight:900}
+.day.today:not(.selected){border-color:#6d8d62}
+.note{font-size:12px;color:var(--muted);margin:11px 0}
+.slots-title{font-size:13px;font-weight:800;margin:20px 0 9px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1px solid #344034;background:#101410;color:white;padding:10px 5px;border-radius:8px;cursor:pointer;font-weight:700}
+.slot.selected{background:var(--green);border-color:var(--green);color:#071006}
+.empty{color:var(--muted);font-size:13px;background:#101410;border:1px dashed #354035;padding:14px;border-radius:9px;grid-column:1/-1}
+.status{font-size:13px;margin-top:11px;min-height:19px;color:var(--muted)}
+.status.error{color:var(--red)}
+.status.ok{color:var(--green)}
+.summary{margin-top:22px;padding:14px;border:1px solid #2c3829;border-radius:10px;background:#101610}
+.summary-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+#summaryService{margin-top:7px;font-weight:700}
+#summaryDate{color:var(--muted);font-size:13px;margin-top:4px}
+.submit{width:100%;border:0;border-radius:10px;background:var(--green);color:#071006;font-size:15px;font-weight:900;padding:15px;margin-top:17px;cursor:pointer}
+.submit:disabled{opacity:.5;cursor:wait}
+.fine{font-size:11px;color:#859083;margin-top:11px}
+footer{text-align:center;color:#778174;font-size:12px;margin-top:24px}
+.confirmation{display:none;margin-top:16px;padding:17px;border:1px solid #3c7c2d;border-radius:12px;background:#10200d}
+.confirmation.show{display:block}
+.confirmation h3{margin:0 0 7px;color:var(--green);font-size:17px}
+.confirmation p{margin:5px 0;color:#e5eee1}
+.confirmation .sub{font-size:12px;color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:17px}.slots{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:390px){.two{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
-
 <body>
 <main class="wrap">
-
 <header>
-  <div class="eyebrow">Wulkanizacja M.Polak</div>
-  <h1>Rezerwacja online</h1>
-  <p>Wybierz usługę, termin i podaj dane do rezerwacji.</p>
+<div class="eyebrow">Wulkanizacja M.Polak</div>
+<h1>Rezerwacja online</h1>
+<p>Wybierz usługę, termin i podaj dane do rezerwacji.</p>
 </header>
 
 <form id="bookingForm" novalidate>
 <div class="layout">
-
 <section class="panel">
-
 <h2><span class="num">1</span> Wybierz usługę</h2>
-
 <div class="service-list" id="services">
-<label class="service">
-<input type="radio" name="service" value="Wymiana kół">
-<span>Wymiana kół</span><small>15 min / koło</small>
-</label>
-
-<label class="service">
-<input type="radio" name="service" value="Montaż opon">
-<span>Montaż opon</span><small>15 min / koło</small>
-</label>
-
-<label class="service">
-<input type="radio" name="service" value="Wyważanie kół">
-<span>Wyważanie kół</span><small>15 min / koło</small>
-</label>
-
-<label class="service">
-<input type="radio" name="service" value="Naprawa opony">
-<span>Naprawa opony</span><small>20 min</small>
-</label>
-
-<label class="service">
-<input type="radio" name="service" value="Wymiana wentylka">
-<span>Wymiana wentylka</span><small>20 min</small>
-</label>
+<label class="service"><input type="radio" name="service" value="Wymiana kół"><span>Wymiana kół</span><small>15 min / koło</small></label>
+<label class="service"><input type="radio" name="service" value="Montaż opon"><span>Montaż opon</span><small>15 min / koło</small></label>
+<label class="service"><input type="radio" name="service" value="Wyważanie kół"><span>Wyważanie kół</span><small>15 min / koło</small></label>
+<label class="service"><input type="radio" name="service" value="Naprawa opony"><span>Naprawa opony</span><small>20 min</small></label>
+<label class="service"><input type="radio" name="service" value="Wymiana wentylka"><span>Wymiana wentylka</span><small>20 min</small></label>
 </div>
 
 <label class="field" for="wheelCount">Liczba kół</label>
@@ -289,10 +96,7 @@ footer {text-align:center;color:#778174;font-size:12px;margin-top:24px}
 <option value="1">1 koło</option>
 </select>
 
-<h2 style="margin-top:25px">
-<span class="num">2</span> Wybierz termin
-</h2>
-
+<h2 style="margin-top:25px"><span class="num">2</span> Wybierz termin</h2>
 <div class="calendar-head">
 <div class="month" id="monthLabel"></div>
 <div class="nav">
@@ -300,30 +104,15 @@ footer {text-align:center;color:#778174;font-size:12px;margin-top:24px}
 <button type="button" id="nextMonth">›</button>
 </div>
 </div>
-
 <div class="days" id="calendar"></div>
-
-<p class="note">
-Godziny pracy: pon.–pt. 8:00–18:00, sob. 8:00–13:00.
-Niedziele nieczynne.
-</p>
-
-<div class="slots-title" id="slotsTitle">
-Wybierz dzień, aby zobaczyć wolne godziny
-</div>
-
-<div class="slots" id="slots">
-<div class="empty">Najpierw wybierz datę.</div>
-</div>
-
+<p class="note">Godziny pracy: pon.–pt. 8:00–18:00, sob. 8:00–13:00. Niedziele nieczynne.</p>
+<div class="slots-title" id="slotsTitle">Wybierz dzień, aby zobaczyć wolne godziny</div>
+<div class="slots" id="slots"><div class="empty">Najpierw wybierz datę.</div></div>
 <div class="status" id="availabilityStatus"></div>
-
 </section>
 
 <section class="panel">
-
 <h2><span class="num">3</span> Dane do rezerwacji</h2>
-
 <label class="field" for="customerName">Imię i nazwisko</label>
 <input id="customerName" autocomplete="name" placeholder="Jan Kowalski" required>
 
@@ -355,472 +144,221 @@ Wybierz dzień, aby zobaczyć wolne godziny
 <div id="summaryDate">Nie wybrano terminu</div>
 </div>
 
-<button class="submit" id="submitBtn" type="submit">
-ZAREZERWUJ TERMIN
-</button>
-
+<button class="submit" id="submitBtn" type="submit">ZAREZERWUJ TERMIN</button>
 <div class="status" id="bookingStatus" aria-live="polite"></div>
 
-<p class="fine">
-Po wysłaniu formularza rezerwacja zostanie sprawdzona
-i zapisana w systemie. Potwierdzenie otrzymasz na podany kontakt.
-</p>
+<div class="confirmation" id="confirmation" role="status" aria-live="polite">
+<h3 id="confirmationTitle">Rezerwacja przyjęta!</h3>
+<p id="confirmationMessage">Termin został zapisany w systemie.</p>
+<p class="sub" id="confirmationEmail"></p>
+</div>
 
+<p class="fine">Numer telefonu zostanie zapisany w rezerwacji i będzie widoczny w panelu administratora. Potwierdzenie otrzymasz na podany adres e-mail.</p>
 </section>
 </div>
 </form>
-
 <footer>Wulkanizacja M.Polak · Zgórsko 150A</footer>
 </main>
 
 <script>
 (() => {
 "use strict";
+const API_BASE="https://mpolak-booking-api.wulkanizacjapolak.workers.dev";
+const TZ="Europe/Warsaw";
+const $=id=>document.getElementById(id);
+const calendarEl=$("calendar"),slotsEl=$("slots");
+const availabilityStatus=$("availabilityStatus"),bookingStatus=$("bookingStatus"),submitBtn=$("submitBtn");
 
-const API_BASE =
-"https://mpolak-booking-api.wulkanizacjapolak.workers.dev";
-
-const TZ = "Europe/Warsaw";
-const $ = id => document.getElementById(id);
-
-const calendarEl = $("calendar");
-const slotsEl = $("slots");
-const availabilityStatus = $("availabilityStatus");
-const bookingStatus = $("bookingStatus");
-const submitBtn = $("submitBtn");
-
-function getWarsawDateKey(date=new Date()) {
-  const parts=new Intl.DateTimeFormat("en-CA",{
-    timeZone:TZ,
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit"
-  }).formatToParts(date);
-
-  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
-  return `${p.year}-${p.month}-${p.day}`;
+function getWarsawDateKey(date=new Date()){
+const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date).map(x=>[x.type,x.value]));
+return `${p.year}-${p.month}-${p.day}`;
 }
-
 const todayKey=getWarsawDateKey();
+let viewYear=Number(todayKey.slice(0,4)),viewMonth=Number(todayKey.slice(5,7))-1;
+let selectedDate="",selectedTime="",availableSlots=[],requestVersion=0,submitting=false;
 
-let viewYear=Number(todayKey.slice(0,4));
-let viewMonth=Number(todayKey.slice(5,7))-1;
-let selectedDate="";
-let selectedTime="";
-let availableSlots=[];
-let requestVersion=0;
+const selectedServices=()=>{const s=document.querySelector('#services input:checked');return s?[s.value]:[];};
+function setStatus(el,msg,type=""){el.textContent=msg;el.className="status"+(type?" "+type:"");}
+function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;}
+function dateLabel(key){return new Intl.DateTimeFormat("pl-PL",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(key+"T12:00:00Z"));}
+function monthLabel(y,m){return new Intl.DateTimeFormat("pl-PL",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m,1)));}
+function isOpenDay(key){return new Date(key+"T12:00:00Z").getUTCDay()!==0;}
 
-const selectedServices=()=>{
-  const selected=document.querySelector('#services input:checked');
-  return selected?[selected.value]:[];
+function updateSummary(){
+const services=selectedServices();
+$("summaryService").textContent=services.length?services.join(", ")+" · "+$("wheelCount").value+" koła":"Nie wybrano usługi";
+$("summaryDate").textContent=selectedDate?dateLabel(selectedDate)+(selectedTime?" · "+selectedTime:" · wybierz godzinę"):"Nie wybrano terminu";
+}
+
+function renderCalendar(){
+$("monthLabel").textContent=monthLabel(viewYear,viewMonth);
+calendarEl.innerHTML="";
+["Pn","Wt","Śr","Cz","Pt","So","Nd"].forEach(d=>{const el=document.createElement("div");el.className="weekday";el.textContent=d;calendarEl.appendChild(el);});
+const first=new Date(Date.UTC(viewYear,viewMonth,1));
+const offset=(first.getUTCDay()+6)%7;
+const count=new Date(Date.UTC(viewYear,viewMonth+1,0)).getUTCDate();
+for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="day out";calendarEl.appendChild(blank);}
+for(let d=1;d<=count;d++){
+const key=dateKey(viewYear,viewMonth,d),b=document.createElement("button");
+b.type="button";b.className="day";b.textContent=d;
+if(key===todayKey)b.classList.add("today");
+if(key===selectedDate)b.classList.add("selected");
+if(key<todayKey||!isOpenDay(key))b.disabled=true;
+b.addEventListener("click",()=>selectDate(key));
+calendarEl.appendChild(b);
+}
+const total=offset+count;
+for(let i=total;i<Math.ceil(total/7)*7;i++){const blank=document.createElement("div");blank.className="day out";calendarEl.appendChild(blank);}
+$("prevMonth").disabled=viewYear===Number(todayKey.slice(0,4))&&viewMonth===Number(todayKey.slice(5,7))-1;
+}
+
+function extractTimes(data){
+let raw=data;
+if(raw&&!Array.isArray(raw)&&typeof raw==="object"){
+raw=raw.slots??raw.available??raw.times??raw.availability??raw.data??raw.results??[];
+if(raw&&!Array.isArray(raw)&&typeof raw==="object")raw=raw.slots??raw.times??[];
+}
+if(!Array.isArray(raw))return [];
+const formatter=new Intl.DateTimeFormat("pl-PL",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+return [...new Set(raw.map(item=>{
+let value="";
+if(typeof item==="string")value=item;
+else if(item&&typeof item==="object")value=item.start_at??item.start??item.time??item.datetime??item.value??item.slot??"";
+if(typeof value!=="string")return "";
+if(value.includes("T")){const date=new Date(value);if(Number.isNaN(date.getTime()))return "";return formatter.format(date);}
+return value.slice(0,5);
+}).filter(t=>/^\d{2}:\d{2}$/.test(t)))].sort();
+}
+
+async function fetchAvailability(){
+if(!selectedDate)return;
+const thisRequest=++requestVersion,services=selectedServices();
+if(!services.length){
+selectedTime="";availableSlots=[];updateSummary();
+slotsEl.innerHTML='<div class="empty">Najpierw zaznacz przynajmniej jedną usługę.</div>';
+setStatus(availabilityStatus,"");return;
+}
+selectedTime="";availableSlots=[];updateSummary();
+slotsEl.innerHTML='<div class="empty">Sprawdzam dostępne godziny…</div>';
+setStatus(availabilityStatus,"Pobieranie aktualnej dostępności…");
+const params=new URLSearchParams({date:selectedDate,services:services[0],wheel_count:$("wheelCount").value});
+try{
+const response=await fetch(`${API_BASE}/api/availability?${params}`,{headers:{Accept:"application/json"}});
+const data=await response.json().catch(()=>({}));
+if(thisRequest!==requestVersion)return;
+if(!response.ok)throw new Error(data.error||data.message||`Błąd serwera (${response.status})`);
+availableSlots=extractTimes(data);slotsEl.innerHTML="";
+if(!availableSlots.length){
+slotsEl.innerHTML='<div class="empty">Brak wolnych godzin w tym dniu. Wybierz inną datę.</div>';
+setStatus(availabilityStatus,"Nie znaleziono wolnych terminów.");return;
+}
+availableSlots.forEach(time=>{
+const b=document.createElement("button");b.type="button";b.className="slot";b.textContent=time;
+b.addEventListener("click",()=>{
+selectedTime=time;
+slotsEl.querySelectorAll(".slot").forEach(x=>x.classList.remove("selected"));
+b.classList.add("selected");updateSummary();
+});
+slotsEl.appendChild(b);
+});
+setStatus(availabilityStatus,`Dostępne godziny: ${availableSlots.length}`,"ok");
+}catch(error){
+if(thisRequest!==requestVersion)return;
+slotsEl.innerHTML='<div class="empty">Nie udało się pobrać terminów. Sprawdź połączenie.</div>';
+setStatus(availabilityStatus,error.message||"Błąd połączenia z kalendarzem.","error");
+}
+}
+
+function selectDate(key){
+selectedDate=key;selectedTime="";
+$("slotsTitle").textContent="Wolne godziny · "+dateLabel(key);
+renderCalendar();updateSummary();fetchAvailability();
+}
+
+function toWarsawIso(date,time){
+const [y,m,d]=date.split("-").map(Number),[hh,mm]=time.split(":").map(Number);
+const target=Date.UTC(y,m-1,d,hh,mm,0);
+const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date(target)).map(x=>[x.type,x.value]));
+const represented=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+const offset=(represented-target)/60000,sign=offset>=0?"+":"-",abs=Math.abs(offset);
+return `${date}T${time}:00${sign}${String(Math.floor(abs/60)).padStart(2,"0")}:${String(abs%60).padStart(2,"0")}`;
+}
+
+function showConfirmation(data,payload){
+$("confirmation").classList.add("show");
+$("confirmationTitle").textContent="Rezerwacja przyjęta!";
+$("confirmationMessage").textContent="Termin został zapisany w systemie.";
+const emailSent=data.email_sent===true||data.emailSent===true||data.notifications?.email_sent===true;
+$("confirmationEmail").textContent=emailSent
+?`Potwierdzenie wysłaliśmy na adres: ${payload.email}. Sprawdź także folder SPAM.`
+:`Nie otrzymaliśmy potwierdzenia wysyłki e-maila na adres ${payload.email}. Rezerwacja jest zapisana. Skontaktuj się z nami, jeśli wiadomość nie dotrze.`;
+}
+
+async function submitBooking(event){
+event.preventDefault();
+if(submitting)return;
+setStatus(bookingStatus,"");
+$("confirmation").classList.remove("show");
+const services=selectedServices();
+if(!services.length){setStatus(bookingStatus,"Zaznacz przynajmniej jedną usługę.","error");return;}
+if(!selectedDate||!selectedTime){setStatus(bookingStatus,"Wybierz datę i wolną godzinę.","error");return;}
+if(!availableSlots.includes(selectedTime)){setStatus(bookingStatus,"Ten termin nie jest już dostępny. Wybierz go ponownie.","error");return;}
+
+const payload={
+customer_name:$("customerName").value.trim(),
+email:$("email").value.trim(),
+phone:$("phone").value.trim(),
+car_brand:$("carBrand").value.trim(),
+registration:$("registration").value.trim().toUpperCase(),
+services,
+wheel_count:Number($("wheelCount").value),
+start_at:toWarsawIso(selectedDate,selectedTime)
 };
-
-function setStatus(el,msg,type="") {
-  el.textContent=msg;
-  el.className="status"+(type?" "+type:"");
+if(!payload.customer_name||!payload.email||!payload.phone||!payload.car_brand||!payload.registration){
+setStatus(bookingStatus,"Uzupełnij wszystkie wymagane dane.","error");return;
 }
+if(!$("email").checkValidity()){setStatus(bookingStatus,"Wpisz poprawny adres e-mail.","error");return;}
 
-function dateKey(y,m,d) {
-  return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+submitting=true;submitBtn.disabled=true;submitBtn.textContent="ZAPISYWANIE…";
+try{
+const response=await fetch(`${API_BASE}/api/bookings`,{
+method:"POST",
+headers:{"Content-Type":"application/json","Accept":"application/json"},
+body:JSON.stringify(payload)
+});
+const data=await response.json().catch(()=>({}));
+if(!response.ok||data.success===false||data.ok===false){
+throw new Error(data.error||data.message||`Nie udało się zapisać rezerwacji (${response.status}).`);
 }
-
-function dateLabel(key) {
-  return new Intl.DateTimeFormat("pl-PL",{
-    timeZone:"UTC",
-    weekday:"long",
-    day:"numeric",
-    month:"long",
-    year:"numeric"
-  }).format(new Date(key+"T12:00:00Z"));
+setStatus(bookingStatus,"Rezerwacja została zapisana.","ok");
+showConfirmation(data,payload);
+$("bookingForm").reset();
+selectedDate="";selectedTime="";availableSlots=[];requestVersion++;
+slotsEl.innerHTML='<div class="empty">Wybierz dzień, aby zobaczyć wolne godziny.</div>';
+$("slotsTitle").textContent="Wybierz dzień, aby zobaczyć wolne godziny";
+submitBtn.textContent="ZAREZERWUJ KOLEJNY TERMIN";
+renderCalendar();updateSummary();
+}catch(error){
+setStatus(bookingStatus,error.message||"Wystąpił błąd podczas rezerwacji.","error");
+submitBtn.textContent="ZAREZERWUJ TERMIN";
+if(selectedDate)fetchAvailability();
+}finally{
+submitting=false;submitBtn.disabled=false;
 }
-
-function monthLabel(y,m) {
-  return new Intl.DateTimeFormat("pl-PL",{
-    month:"long",
-    year:"numeric",
-    timeZone:"UTC"
-  }).format(new Date(Date.UTC(y,m,1)));
-}
-
-function isOpenDay(key) {
-  return new Date(key+"T12:00:00Z").getUTCDay()!==0;
-}
-
-function updateSummary() {
-  const services=selectedServices();
-
-  $("summaryService").textContent=services.length
-    ?services.join(", ")+" · "+$("wheelCount").value+" koła"
-    :"Nie wybrano usługi";
-
-  $("summaryDate").textContent=selectedDate
-    ?dateLabel(selectedDate)+(selectedTime?" · "+selectedTime:" · wybierz godzinę")
-    :"Nie wybrano terminu";
-}
-
-function renderCalendar() {
-  $("monthLabel").textContent=monthLabel(viewYear,viewMonth);
-  calendarEl.innerHTML="";
-
-  ["Pn","Wt","Śr","Cz","Pt","So","Nd"].forEach(d=>{
-    const el=document.createElement("div");
-    el.className="weekday";
-    el.textContent=d;
-    calendarEl.appendChild(el);
-  });
-
-  const first=new Date(Date.UTC(viewYear,viewMonth,1));
-  const offset=(first.getUTCDay()+6)%7;
-  const count=new Date(Date.UTC(viewYear,viewMonth+1,0)).getUTCDate();
-
-  for(let i=0;i<offset;i++){
-    const blank=document.createElement("div");
-    blank.className="day out";
-    calendarEl.appendChild(blank);
-  }
-
-  for(let d=1;d<=count;d++){
-    const key=dateKey(viewYear,viewMonth,d);
-    const b=document.createElement("button");
-
-    b.type="button";
-    b.className="day";
-    b.textContent=d;
-
-    if(key===todayKey)b.classList.add("today");
-    if(key===selectedDate)b.classList.add("selected");
-
-    if(key<todayKey||!isOpenDay(key))b.disabled=true;
-
-    b.addEventListener("click",()=>selectDate(key));
-    calendarEl.appendChild(b);
-  }
-
-  const total=offset+count;
-
-  for(let i=total;i<Math.ceil(total/7)*7;i++){
-    const blank=document.createElement("div");
-    blank.className="day out";
-    calendarEl.appendChild(blank);
-  }
-
-  $("prevMonth").disabled =
-    viewYear===Number(todayKey.slice(0,4)) &&
-    viewMonth===Number(todayKey.slice(5,7))-1;
-}
-
-function extractTimes(data) {
-  let raw=data;
-
-  if(raw&&!Array.isArray(raw)&&typeof raw==="object") {
-    raw=raw.slots??raw.available??raw.times??
-        raw.availability??raw.data??raw.results??[];
-
-    if(raw&&!Array.isArray(raw)&&typeof raw==="object") {
-      raw=raw.slots??raw.times??[];
-    }
-  }
-
-  if(!Array.isArray(raw))return [];
-
-  const formatter=new Intl.DateTimeFormat("pl-PL",{
-    timeZone:TZ,
-    hour:"2-digit",
-    minute:"2-digit",
-    hourCycle:"h23"
-  });
-
-  return [...new Set(raw.map(item=>{
-    let value="";
-
-    if(typeof item==="string") {
-      value=item;
-    } else if(item&&typeof item==="object") {
-      value=item.start_at??item.start??item.time??
-            item.datetime??item.value??item.slot??"";
-    }
-
-    if(typeof value!=="string")return "";
-
-    if(value.includes("T")) {
-      const date=new Date(value);
-      if(Number.isNaN(date.getTime()))return "";
-      return formatter.format(date);
-    }
-
-    return value.slice(0,5);
-  }).filter(t=>/^\d{2}:\d{2}$/.test(t)))].sort();
-}
-
-async function fetchAvailability() {
-  if(!selectedDate)return;
-
-  const services=selectedServices();
-
-  if(!services.length) {
-    slotsEl.innerHTML='<div class="empty">Najpierw zaznacz przynajmniej jedną usługę.</div>';
-    setStatus(availabilityStatus,"");
-    return;
-  }
-
-  const thisRequest=++requestVersion;
-
-  selectedTime="";
-  availableSlots=[];
-  updateSummary();
-
-  slotsEl.innerHTML='<div class="empty">Sprawdzam dostępne godziny…</div>';
-  setStatus(availabilityStatus,"Pobieranie aktualnej dostępności…");
-
-  const params=new URLSearchParams({
-    date:selectedDate,
-    services:services[0],
-    wheel_count:$("wheelCount").value
-  });
-
-  try {
-    const response=await fetch(
-      `${API_BASE}/api/availability?${params}`,
-      {headers:{Accept:"application/json"}}
-    );
-
-    const data=await response.json().catch(()=>({}));
-
-    if(thisRequest!==requestVersion)return;
-
-    if(!response.ok) {
-      throw new Error(data.error||data.message||`Błąd serwera (${response.status})`);
-    }
-
-    availableSlots=extractTimes(data);
-    slotsEl.innerHTML="";
-
-    if(!availableSlots.length) {
-      slotsEl.innerHTML='<div class="empty">Brak wolnych godzin w tym dniu. Wybierz inną datę.</div>';
-      setStatus(availabilityStatus,"Nie znaleziono wolnych terminów.");
-      return;
-    }
-
-    availableSlots.forEach(time=>{
-      const b=document.createElement("button");
-      b.type="button";
-      b.className="slot";
-      b.textContent=time;
-
-      b.addEventListener("click",()=>{
-        selectedTime=time;
-
-        slotsEl.querySelectorAll(".slot").forEach(x=>
-          x.classList.remove("selected")
-        );
-
-        b.classList.add("selected");
-        updateSummary();
-      });
-
-      slotsEl.appendChild(b);
-    });
-
-    setStatus(
-      availabilityStatus,
-      `Dostępne godziny: ${availableSlots.length}`,
-      "ok"
-    );
-
-  } catch(error) {
-    if(thisRequest!==requestVersion)return;
-
-    slotsEl.innerHTML='<div class="empty">Nie udało się pobrać terminów. Sprawdź połączenie.</div>';
-
-    setStatus(
-      availabilityStatus,
-      error.message||"Błąd połączenia z kalendarzem.",
-      "error"
-    );
-  }
-}
-
-function selectDate(key) {
-  selectedDate=key;
-  selectedTime="";
-
-  $("slotsTitle").textContent="Wolne godziny · "+dateLabel(key);
-
-  renderCalendar();
-  updateSummary();
-  fetchAvailability();
-}
-
-function toWarsawIso(date,time) {
-  const [y,m,d]=date.split("-").map(Number);
-  const [hh,mm]=time.split(":").map(Number);
-  const target=Date.UTC(y,m-1,d,hh,mm,0);
-
-  const parts=new Intl.DateTimeFormat("en-GB",{
-    timeZone:TZ,
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit",
-    hourCycle:"h23"
-  }).formatToParts(new Date(target));
-
-  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
-
-  const represented=Date.UTC(
-    +p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second
-  );
-
-  const offset=(represented-target)/60000;
-  const sign=offset>=0?"+":"-";
-  const abs=Math.abs(offset);
-
-  return `${date}T${time}:00${sign}${String(Math.floor(abs/60)).padStart(2,"0")}:${String(abs%60).padStart(2,"0")}`;
-}
-
-async function submitBooking(event) {
-  event.preventDefault();
-  setStatus(bookingStatus,"");
-
-  const services=selectedServices();
-
-  if(!services.length) {
-    setStatus(bookingStatus,"Zaznacz przynajmniej jedną usługę.","error");
-    return;
-  }
-
-  if(!selectedDate||!selectedTime) {
-    setStatus(bookingStatus,"Wybierz datę i wolną godzinę.","error");
-    return;
-  }
-
-  if(!availableSlots.includes(selectedTime)) {
-    setStatus(bookingStatus,"Ten termin nie jest już dostępny. Wybierz go ponownie.","error");
-    return;
-  }
-
-  const payload={
-    customer_name:$("customerName").value.trim(),
-    email:$("email").value.trim(),
-    phone:$("phone").value.trim(),
-    car_brand:$("carBrand").value.trim(),
-    registration:$("registration").value.trim().toUpperCase(),
-    services:services,
-    wheel_count:Number($("wheelCount").value),
-    start_at:toWarsawIso(selectedDate,selectedTime)
-  };
-
-  if(
-    !payload.customer_name||
-    !payload.email||
-    !payload.phone||
-    !payload.car_brand||
-    !payload.registration
-  ) {
-    setStatus(bookingStatus,"Uzupełnij wszystkie wymagane dane.","error");
-    return;
-  }
-
-  if(!$("email").checkValidity()) {
-    setStatus(bookingStatus,"Wpisz poprawny adres e-mail.","error");
-    return;
-  }
-
-  submitBtn.disabled=true;
-  submitBtn.textContent="WYSYŁANIE…";
-
-  try {
-    const response=await fetch(`${API_BASE}/api/bookings`,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "Accept":"application/json"
-      },
-      body:JSON.stringify(payload)
-    });
-
-    const data=await response.json().catch(()=>({}));
-
-    if(!response.ok||data.success===false||data.ok===false) {
-      throw new Error(
-        data.error||data.message||
-        `Nie udało się zapisać rezerwacji (${response.status}).`
-      );
-    }
-
-    setStatus(
-      bookingStatus,
-      "Rezerwacja została wysłana. Dziękujemy!",
-      "ok"
-    );
-
-    submitBtn.textContent="REZERWACJA WYSŁANA";
-
-    $("bookingForm").reset();
-
-    selectedDate="";
-    selectedTime="";
-    availableSlots=[];
-    requestVersion++;
-
-    slotsEl.innerHTML='<div class="empty">Wybierz dzień, aby zobaczyć wolne godziny.</div>';
-    $("slotsTitle").textContent="Wybierz dzień, aby zobaczyć wolne godziny";
-
-    renderCalendar();
-    updateSummary();
-
-  } catch(error) {
-    setStatus(
-      bookingStatus,
-      error.message||"Wystąpił błąd podczas rezerwacji.",
-      "error"
-    );
-
-    submitBtn.disabled=false;
-    submitBtn.textContent="ZAREZERWUJ TERMIN";
-
-    if(selectedDate)fetchAvailability();
-  }
 }
 
 $("prevMonth").addEventListener("click",()=>{
-  if(viewMonth===0) {
-    viewYear--;
-    viewMonth=11;
-  } else {
-    viewMonth--;
-  }
-  renderCalendar();
-});
-
-$("nextMonth").addEventListener("click",()=>{
-  if(viewMonth===11) {
-    viewYear++;
-    viewMonth=0;
-  } else {
-    viewMonth++;
-  }
-  renderCalendar();
-});
-
-$("services").addEventListener("change",()=>{
-  updateSummary();
-  if(selectedDate)fetchAvailability();
-});
-
-$("wheelCount").addEventListener("change",()=>{
-  updateSummary();
-  if(selectedDate)fetchAvailability();
-});
-
-$("bookingForm").addEventListener("submit",submitBooking);
-
+if(viewMonth===0){viewYear--;viewMonth=11;}else viewMonth--;
 renderCalendar();
-updateSummary();
-selectDate(todayKey);
-
+});
+$("nextMonth").addEventListener("click",()=>{
+if(viewMonth===11){viewYear++;viewMonth=0;}else viewMonth++;
+renderCalendar();
+});
+$("services").addEventListener("change",()=>{updateSummary();if(selectedDate)fetchAvailability();});
+$("wheelCount").addEventListener("change",()=>{updateSummary();if(selectedDate)fetchAvailability();});
+$("bookingForm").addEventListener("submit",submitBooking);
+renderCalendar();updateSummary();selectDate(todayKey);
 })();
 </script>
 </body>
